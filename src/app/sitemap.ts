@@ -22,6 +22,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...GUIDES.filter(guideIndexed).map((g) => ({ url: `${BASE_URL}/regulations/${g.kind === "check" ? "checks" : "changes"}/${g.slug}/`, changeFrequency: "monthly" as const, priority: 0.7 })),
   ];
   const staticPages: MetadataRoute.Sitemap = [
+    {
+      url: BASE_URL + "/tools/cv-formatter/",
+      lastModified: new Date("2026-12-03"),
+      changeFrequency: "monthly",
+      priority: 0.8,
+    },
     ...[...workflowTopics, careChecklist].map(({ path }) => ({
       url: `${BASE_URL}${path}`,
       lastModified: new Date("2026-11-26"),

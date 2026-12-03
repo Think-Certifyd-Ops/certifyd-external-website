@@ -117,6 +117,11 @@ export function OnboardingLanding({ topic }: { topic: OnboardingPageKey }) {
           <div className="stack gap-20">
             <h2 id="workflow-title" className="h2">{page.outcome}</h2>
             <p className="lead">{page.intro}</p>
+            {topic === "email-cv-intake" && (
+              <div className={styles.resource}>
+                <Link href="/tools/cv-formatter/">Put your own CV into an employer’s template</Link>
+              </div>
+            )}
             {resource && (
               <div className={styles.resource}>
                 <Link href={resource.href}>{resource.label}</Link>
