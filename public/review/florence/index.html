@@ -65,36 +65,50 @@
 #flo-worker-map .j-copy dl div{grid-template-columns:1fr;gap:1px}
 }
 #flo-worker-map h1{font-size:clamp(32px,4.6vw,58px)}
-#flo-worker-map .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:14px 0 4px}
-#flo-worker-map .chapter{display:flex;flex-direction:column;min-width:0;background:#fcfbf9;border:1px solid #d4dce8;border-top:4px solid #344861;border-radius:6px;overflow:hidden}
-#flo-worker-map .chapter:nth-child(2){border-top-color:#0059ff;background:#f4f7ff}
-#flo-worker-map .chapter:nth-child(3){border-top-color:#193662;background:#f4f8fb}
-#flo-worker-map .chapter-head{padding:14px 14px 6px}
-#flo-worker-map .chapter h3{font:500 clamp(17px,1.8vw,23px)/1.25 "Journey Mono",monospace;letter-spacing:-.05em;margin:0;color:#10223a}
+#flo-worker-map .j-mast span{text-align:right}
+#flo-worker-map .j-framing{display:grid;grid-template-columns:minmax(0,2.35fr) minmax(215px,1fr);gap:clamp(20px,4vw,55px);align-items:center;margin-top:18px}
+#flo-worker-map .j-letter{font-size:clamp(16px,1.42vw,18px);line-height:1.5;color:#33455a}
+#flo-worker-map .j-letter p+p{margin-top:8px}
+#flo-worker-map .j-pilot{border-left:3px solid var(--blue);padding:2px 0 2px 16px}
+#flo-worker-map .j-pilot h2{font-size:17px;color:#163967}
+#flo-worker-map .j-pilot p{margin-top:7px;line-height:1.45;color:#33455a}
+#flo-worker-map .chapters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px clamp(16px,2.3vw,28px);margin:22px 0 6px}
+#flo-worker-map .chapter{min-width:0;display:grid;grid-row:span 2;grid-template-rows:subgrid;row-gap:12px}
+#flo-worker-map .chapter-head{padding-top:10px;border-top:2px solid #324660}
+#flo-worker-map .chapter h3{font:500 clamp(17px,1.8vw,23px)/1.25 "Journey Mono",monospace;letter-spacing:-.05em;color:#10223a}
 #flo-worker-map .chapter-head p{font-size:14px;line-height:1.42;color:#40536b;margin-top:5px}
-#flo-worker-map .moments{display:grid;grid-template-columns:1fr 1fr;gap:12px;position:relative;padding:7px 10px 10px;margin-top:auto}
-#flo-worker-map .moment{min-width:0;border-radius:5px;text-align:left;display:flex;flex-direction:column;padding:4px 5px 9px;border-bottom:3px solid #d0d8e5}
-#flo-worker-map .moment[aria-pressed=true]{background:#e6eeff;border-color:#0059ff}
-#flo-worker-map .moment:hover{background:#eaf0f8}
-#flo-worker-map .moment:focus-visible{outline-offset:-2px}
-#flo-worker-map .moment strong{font:600 15px/1.23 "Journey Sans",sans-serif;color:#12253c;margin:6px 0 2px}
-#flo-worker-map .moment .j-cue{font-size:13px;line-height:1.34}
-#flo-worker-map .moments .relation{position:absolute;left:50%;top:clamp(25px,3.4vw,47px);transform:translateX(-50%);color:#244f88;font:500 13px/1.4 "Journey Mono",monospace}
-#flo-worker-map .moments .choice-word{background:#fff;color:#244f88;border:1px solid #aabdce;border-radius:12px;padding:1px 3px;font-size:10px}
+#flo-worker-map .moments{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+#flo-worker-map .moment{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left;background:#fff;border:1px solid #8292a7;border-radius:8px;padding:9px;line-height:1.3}
+#flo-worker-map .moment .j-plate{background:#f3f6fa;border-radius:4px}
+#flo-worker-map .moment strong{font:600 16px/1.22 "Journey Sans",sans-serif;color:#12253c;margin:10px 0 2px}
+#flo-worker-map .moment .j-cue{font-size:13px;line-height:1.4;padding-bottom:12px}
+#flo-worker-map .moment-action{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:2px;padding-top:8px;border-top:1px solid #d4dce7;font:600 13px/1.3 "Journey Sans",sans-serif;color:#0042b7}
+#flo-worker-map .moment-action b{font-family:Arial,sans-serif;font-size:16px;line-height:1}
+#flo-worker-map .moment[aria-pressed=true]{background:#edf3ff;border-color:#0059ff;box-shadow:inset 0 0 0 1px #0059ff}
+#flo-worker-map .moment[aria-pressed=true] .j-plate{background:#e0eaff}
+#flo-worker-map .moment[aria-pressed=true] .moment-action{border-color:#b7cbed}
+@media(hover:hover){
+#flo-worker-map .moment:hover{border-color:#0059ff;box-shadow:inset 0 0 0 1px #0059ff;background:#f2f6ff}
+#flo-worker-map .moment:hover .moment-action span{text-decoration:underline}
+}
+#flo-worker-map .moment:focus-visible,#flo-worker-map .j-panel:focus-visible{outline:3px solid #0044cc;outline-offset:3px}
+#flo-worker-map .j-panel{scroll-margin-block:12px}
+#flo-worker-map .j-return{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#0042b7;text-decoration:underline;font-weight:600;font-size:14px;margin-top:4px}
 #flo-worker-map .j-face button{min-height:44px}
-@media(max-width:800px){
-#flo-worker-map .chapters{grid-template-columns:1fr;gap:10px}
-#flo-worker-map .chapter{display:grid;grid-template-columns:minmax(140px,30%) 1fr;align-items:center}
-#flo-worker-map .moments{margin-top:0}
-#flo-worker-map .j-plate{max-height:100px}
-#flo-worker-map .j-figure .j-plate{max-height:none}
+@media(max-width:920px){
+#flo-worker-map .chapters{grid-template-columns:1fr;gap:20px}
+#flo-worker-map .chapter{grid-row:auto;grid-template-rows:auto;grid-template-columns:minmax(140px,30%) 1fr;gap:14px;border-top:1px solid var(--line);padding-top:12px}
+#flo-worker-map .chapter-head{border:0;padding-top:0}
+#flo-worker-map .moment .j-plate{max-height:100px}
+}
+@media(max-width:660px){
+#flo-worker-map .j-framing{grid-template-columns:1fr;gap:16px}
+#flo-worker-map .j-pilot{font-size:15px}
+#flo-worker-map .j-storyhead{align-items:flex-start;gap:4px 12px}
 }
 @media(max-width:530px){
-#flo-worker-map .chapter{display:flex}
-#flo-worker-map .moments{margin-top:0;width:100%}
-#flo-worker-map .chapter-head p{margin-top:2px}
-#flo-worker-map .chapter-head{padding:10px 13px 0}
-#flo-worker-map .j-storyhead{align-items:flex-start}
+#flo-worker-map .chapter{grid-template-columns:1fr;gap:10px}
+#flo-worker-map .chapters{margin-top:15px}
 }
 </style>
 <svg class="j-hidden" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><defs>
@@ -160,17 +174,44 @@
 </symbol>
 </defs></svg>
 
-<header class="j-head"><div class="j-mast"><img src="/images/connected/logo.svg" alt="Certifyd"><span>Florence Rota + HR / proposed worker journey</span></div>
+<header class="j-head"><div class="j-mast"><img src="/images/connected/logo.svg" alt="Certifyd"><span>Prepared for Dan Ashenden · Florence</span></div>
 <h1>Take your credentials <em>with you.</em></h1>
-<p class="j-intro">Once the employer approves the checks, the worker carries a QR pass in the Certifyd app. It links to the credentials and documents shared for the job. At each shift, the worker uses the app to check in.</p></header>
+<div class="j-framing"><div class="j-letter">
+<p>Dan, you showed us what happens when Rota + HR flags a document for renewal. The care team can see what’s due, but someone still has to chase the worker.</p>
+<p>We’d start with the worker’s record in Florence. Certifyd would ask the worker for the replacement, follow up and return the evidence to Rota for the employer to review. The worker could then carry the approved credential in their QR pass and use it to check in at their next shift.</p>
+</div><aside class="j-pilot"><h2>A first test together</h2><p>Could we follow one renewal with a Rota + HR customer and count how many times their team has to chase it today?</p></aside></div></header>
 <section class="j-story" aria-label="Worker journey">
-<div class="j-storyhead"><h2>From first CV to each shift</h2><p>Select an illustration for the handoff.</p></div>
-<div class="chapters"><section class="chapter" aria-label="Before onboarding"><div class="chapter-head"><h3>Before onboarding</h3><p>Collect the evidence and decide what the worker can carry.</p></div><div class="moments"><button class="moment" type="button" data-stage="intake" aria-controls="fj-detail" aria-pressed="false"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-cv"/></svg><strong>Start from a CV</strong><span class="j-cue">Confirm details and request missing evidence.</span></button><span class="relation" aria-hidden="true">→</span><button class="moment" type="button" data-stage="checks" aria-controls="fj-detail" aria-pressed="false"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-references"/></svg><strong>Approve the checks</strong><span class="j-cue">Review references, DBS and role requirements.</span></button></div></section><section class="chapter" aria-label="While working"><div class="chapter-head"><h3>While working</h3><p>The worker keeps their checked credentials in the app between shifts.</p></div><div class="moments"><button class="moment" type="button" data-stage="pass" aria-controls="fj-detail" aria-pressed="true"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-wallet"/></svg><strong>Carry the QR pass</strong><span class="j-cue">Show current credentials and shared documents.</span></button><span class="relation" aria-hidden="true">→</span><button class="moment" type="button" data-stage="renew" aria-controls="fj-detail" aria-pressed="false"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-refresh"/></svg><strong>Renew what’s due</strong><span class="j-cue">Update the pass after the employer reviews the replacement.</span></button></div></section><section class="chapter" aria-label="Arriving at site"><div class="chapter-head"><h3>Arriving at site</h3><p>Every shift includes a check-in. Two scan routes link the worker to the booking.</p></div><div class="moments"><button class="moment" type="button" data-stage="staff" aria-controls="fj-detail" aria-pressed="false"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-staffscan"/></svg><strong>Staff scan the pass</strong><span class="j-cue">Staff check the photo and credentials, then confirm arrival.</span></button><span class="relation choice-word" aria-hidden="true">OR</span><button class="moment" type="button" data-stage="site" aria-controls="fj-detail" aria-pressed="false"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-front"/></svg><strong>Worker scans the Cube</strong><span class="j-cue">The app links the site scan to the worker and shift.</span></button></div></section></div>
+<div class="j-storyhead"><h2>From first CV to each shift</h2><p>Select any card to see who does what.</p></div>
+<div class="chapters"><section class="chapter" aria-label="Before onboarding"><div class="chapter-head"><h3>Before onboarding</h3><p>Collect the evidence and decide what the worker can carry.</p></div><div class="moments"><button class="moment" type="button" data-stage="intake" aria-labelledby="fj-title-intake" aria-describedby="fj-cue-intake" aria-controls="fj-detail" aria-pressed="false">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-cv"/></svg>
+<strong id="fj-title-intake">Start from a CV</strong><span class="j-cue" id="fj-cue-intake">Confirm details and request missing evidence.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button><button class="moment" type="button" data-stage="checks" aria-labelledby="fj-title-checks" aria-describedby="fj-cue-checks" aria-controls="fj-detail" aria-pressed="false">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-references"/></svg>
+<strong id="fj-title-checks">Approve the checks</strong><span class="j-cue" id="fj-cue-checks">Review references, DBS and role requirements.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button></div></section><section class="chapter" aria-label="While working"><div class="chapter-head"><h3>While working</h3><p>The worker keeps their checked credentials in the app between shifts.</p></div><div class="moments"><button class="moment" type="button" data-stage="pass" aria-labelledby="fj-title-pass" aria-describedby="fj-cue-pass" aria-controls="fj-detail" aria-pressed="true">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-wallet"/></svg>
+<strong id="fj-title-pass">Carry the QR pass</strong><span class="j-cue" id="fj-cue-pass">Show current credentials and shared documents.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button><button class="moment" type="button" data-stage="renew" aria-labelledby="fj-title-renew" aria-describedby="fj-cue-renew" aria-controls="fj-detail" aria-pressed="false">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-refresh"/></svg>
+<strong id="fj-title-renew">Renew what’s due</strong><span class="j-cue" id="fj-cue-renew">Update the pass after the employer reviews the replacement.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button></div></section><section class="chapter" aria-label="Arriving at site"><div class="chapter-head"><h3>Arriving at site</h3><p>Every shift includes a check-in. Either scan links the worker to the booking.</p></div><div class="moments"><button class="moment" type="button" data-stage="staff" aria-labelledby="fj-title-staff" aria-describedby="fj-cue-staff" aria-controls="fj-detail" aria-pressed="false">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-staffscan"/></svg>
+<strong id="fj-title-staff">Staff scan the pass</strong><span class="j-cue" id="fj-cue-staff">Staff check the photo and credentials, then confirm arrival.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button><button class="moment" type="button" data-stage="site" aria-labelledby="fj-title-site" aria-describedby="fj-cue-site" aria-controls="fj-detail" aria-pressed="false">
+<svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-front"/></svg>
+<strong id="fj-title-site">Worker scans the Cube</strong><span class="j-cue" id="fj-cue-site">The app links the site scan to the worker and shift.</span>
+<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
+</button></div></section></div>
 </section>
-<section class="j-inspect" aria-label="Selected handoff"><div class="j-panel" id="fj-detail">
+<section class="j-inspect" aria-label="Selected step"><div class="j-panel" id="fj-detail" role="region" aria-labelledby="fj-detail-title" tabindex="-1">
 <div class="j-figure"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use id="fj-detail-art" href="#fj-wallet"/></svg>
 <div class="j-face" role="group" aria-label="Cube view" hidden><button type="button" data-face="front">Worker display</button><button type="button" data-face="back">Site setup</button></div></div>
-<div class="j-copy" aria-live="polite" aria-atomic="true"><div class="j-progress"></div><h3></h3><p></p><dl></dl></div></div>
+<div class="j-copy"><div class="j-progress"></div><h3 id="fj-detail-title" aria-live="polite"></h3><p></p><dl></dl><button class="j-return" type="button">Back to steps <span aria-hidden="true">↑</span></button></div></div>
 <aside class="j-other"><h2>Where else could this fit?</h2><dl>
 <div><dt>Marketplace</dt><dd>Florence already prompts workers about expiries. The opportunity is to help with cases its team still has to chase and connect the current credential to arrival.</dd></div>
 <div><dt>Agency Manager</dt><dd>The supplying agency maintains the evidence. Agree which checked credentials can follow its worker to a client site and what the site team can see.</dd></div>
@@ -192,7 +233,12 @@
   function render(){
     const selected=get('[data-stage="'+state.stage+'"]');
     const view=views[state.stage==='site'&&state.face==='back'?'setup':state.stage];
-    root.querySelectorAll('[data-stage]').forEach(b=>b.setAttribute('aria-pressed',String(b===selected)));
+    root.querySelectorAll('[data-stage]').forEach(card=>{
+      const active=card===selected;
+      card.setAttribute('aria-pressed',String(active));
+      card.querySelector('.moment-action span').textContent=active?'Selected':'View details';
+      card.querySelector('.moment-action b').textContent=active?'✓':'↓';
+    });
     root.querySelectorAll('[data-face]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.face===state.face)));
     get('.j-face').hidden=state.stage!=='site';
     get('.j-figure').classList.toggle('site',state.stage==='site');
@@ -209,10 +255,18 @@
   root.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
+    if(button.classList.contains('j-return')){
+      get('[data-stage="'+state.stage+'"]').focus();
+      return;
+    }
     if(button.dataset.stage){state.stage=button.dataset.stage;state.face='front'}
     if(button.dataset.face)state.face=button.dataset.face;
     render();
-    if(button.dataset.stage&&window.matchMedia('(max-width:740px)').matches)get('#fj-detail').scrollIntoView({block:'start'});
+    if(button.dataset.stage){
+      const panel=get('#fj-detail');
+      panel.focus({preventScroll:true});
+      panel.scrollIntoView({block:'nearest'});
+    }
   });
   render();
 })();
