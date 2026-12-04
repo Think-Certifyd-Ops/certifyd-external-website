@@ -178,13 +178,13 @@
 </div><aside class="j-pilot"><h2>A first test together</h2><p>Could we follow one renewal with a Rota + HR customer and count how many times their team has to chase it today?</p></aside></div></header>
 <section class="j-story" aria-label="Worker journey">
 <div class="j-storyhead"><h2>From first CV to each shift</h2><p>Select any card to see who does what.</p></div>
-<div class="chapters"><section class="chapter" aria-label="Before onboarding"><div class="chapter-head"><h3>Before onboarding</h3><p>Collect the evidence and decide what the worker can carry.</p></div><div class="moments"><button class="moment" type="button" data-stage="intake" aria-labelledby="fj-title-intake" aria-describedby="fj-cue-intake" aria-controls="fj-detail" aria-pressed="false">
+<div class="chapters"><section class="chapter" aria-label="Before onboarding"><div class="chapter-head"><h3>Before onboarding</h3><p>Collect the evidence and decide what the worker can carry.</p></div><div class="moments"><button class="moment" type="button" data-stage="intake" aria-labelledby="fj-title-intake" aria-describedby="fj-cue-intake" aria-controls="fj-detail" aria-pressed="true">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-cv"/></svg>
 <strong id="fj-title-intake">Start from a CV</strong><span class="j-cue" id="fj-cue-intake">Confirm details and request missing evidence.</span>
 </button><button class="moment" type="button" data-stage="checks" aria-labelledby="fj-title-checks" aria-describedby="fj-cue-checks" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-references"/></svg>
 <strong id="fj-title-checks">Approve the checks</strong><span class="j-cue" id="fj-cue-checks">Review references, DBS and role requirements.</span>
-</button></div></section><section class="chapter" aria-label="While working"><div class="chapter-head"><h3>While working</h3><p>The worker keeps their checked credentials in the app between shifts.</p></div><div class="moments"><button class="moment" type="button" data-stage="pass" aria-labelledby="fj-title-pass" aria-describedby="fj-cue-pass" aria-controls="fj-detail" aria-pressed="true">
+</button></div></section><section class="chapter" aria-label="While working"><div class="chapter-head"><h3>While working</h3><p>The worker keeps their checked credentials in the app between shifts.</p></div><div class="moments"><button class="moment" type="button" data-stage="pass" aria-labelledby="fj-title-pass" aria-describedby="fj-cue-pass" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-wallet"/></svg>
 <strong id="fj-title-pass">Carry the QR pass</strong><span class="j-cue" id="fj-cue-pass">Show current credentials and shared documents.</span>
 </button><button class="moment" type="button" data-stage="renew" aria-labelledby="fj-title-renew" aria-describedby="fj-cue-renew" aria-controls="fj-detail" aria-pressed="false">
@@ -199,7 +199,7 @@
 </button></div></section></div>
 </section>
 <section class="j-inspect" aria-label="Selected step"><div class="j-panel" id="fj-detail" role="region" aria-labelledby="fj-detail-title">
-<div class="j-figure"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use id="fj-detail-art" href="#fj-wallet"/></svg>
+<div class="j-figure"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use id="fj-detail-art" href="#fj-cv"/></svg>
 <div class="j-face" role="group" aria-label="Cube view" hidden><button type="button" data-face="front">Worker display</button><button type="button" data-face="back">Site setup</button></div></div>
 <div class="j-copy"><div class="j-progress"></div><h3 id="fj-detail-title" aria-live="polite"></h3><p></p><dl></dl></div></div>
 <aside class="j-other"><h2>Where else could this fit?</h2><dl>
@@ -219,7 +219,7 @@
     site:{art:'front',title:'The worker scans the site’s Cube',body:'The signed-in worker opens the app and scans the Cube’s front e-ink display at the client site. The code would change every 30 seconds. The app matches the site to the booked shift and links the arrival to the signed-in worker’s credential pass.',rows:[['At the site','The proposed Cube is approximately 20 × 20 cm with a shallow case. The rear QR is for installation.'],['Back to Florence','The proposed check-in records the worker, site device, shift and scan time alongside the Florence attendance record.']]},
     setup:{art:'back',title:'Register the Cube to the client site',body:'During installation, an authorised administrator scans the rear setup QR and assigns the Cube to the client location. Workers scan the front display when they arrive.',rows:[['Site setup','The device ID is associated with the site.'],['At check-in','That association supplies the site for the worker’s scan. The QR codes shown here contain sample text.']]}
   };
-  const state={stage:'pass',face:'front'};
+  const state={stage:'intake',face:'front'};
   function render(){
     const selected=get('[data-stage="'+state.stage+'"]');
     const view=views[state.stage==='site'&&state.face==='back'?'setup':state.stage];
