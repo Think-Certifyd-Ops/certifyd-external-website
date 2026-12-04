@@ -81,19 +81,14 @@
 #flo-worker-map .moment{display:flex;flex-direction:column;align-items:stretch;min-width:0;text-align:left;background:#fff;border:1px solid #8292a7;border-radius:8px;padding:9px;line-height:1.3}
 #flo-worker-map .moment .j-plate{background:#f3f6fa;border-radius:4px}
 #flo-worker-map .moment strong{font:600 16px/1.22 "Journey Sans",sans-serif;color:#12253c;margin:10px 0 2px}
-#flo-worker-map .moment .j-cue{font-size:13px;line-height:1.4;padding-bottom:12px}
-#flo-worker-map .moment-action{margin-top:auto;display:flex;align-items:center;justify-content:space-between;gap:2px;padding-top:8px;border-top:1px solid #d4dce7;font:600 13px/1.3 "Journey Sans",sans-serif;color:#0042b7}
-#flo-worker-map .moment-action b{font-family:Arial,sans-serif;font-size:16px;line-height:1}
+#flo-worker-map .moment .j-cue{font-size:13px;line-height:1.4}
 #flo-worker-map .moment[aria-pressed=true]{background:#edf3ff;border-color:#0059ff;box-shadow:inset 0 0 0 1px #0059ff}
 #flo-worker-map .moment[aria-pressed=true] .j-plate{background:#e0eaff}
-#flo-worker-map .moment[aria-pressed=true] .moment-action{border-color:#b7cbed}
 @media(hover:hover){
 #flo-worker-map .moment:hover{border-color:#0059ff;box-shadow:inset 0 0 0 1px #0059ff;background:#f2f6ff}
-#flo-worker-map .moment:hover .moment-action span{text-decoration:underline}
 }
-#flo-worker-map .moment:focus-visible,#flo-worker-map .j-panel:focus-visible{outline:3px solid #0044cc;outline-offset:3px}
+#flo-worker-map .moment:focus-visible{outline:3px solid #0044cc;outline-offset:3px}
 #flo-worker-map .j-panel{scroll-margin-block:12px}
-#flo-worker-map .j-return{display:inline-flex;align-items:center;gap:6px;min-height:44px;color:#0042b7;text-decoration:underline;font-weight:600;font-size:14px;margin-top:4px}
 #flo-worker-map .j-face button{min-height:44px}
 @media(max-width:920px){
 #flo-worker-map .chapters{grid-template-columns:1fr;gap:20px}
@@ -179,39 +174,34 @@
 <div class="j-framing"><div class="j-letter">
 <p>Dan, you showed us what happens when Rota + HR flags a document for renewal. The care team can see what’s due, but someone still has to chase the worker.</p>
 <p>We’d start with the worker’s record in Florence. Certifyd would ask the worker for the replacement, follow up and return the evidence to Rota for the employer to review. The worker could then carry the approved credential in their QR pass and use it to check in at their next shift.</p>
+<p>Below, we’ve shown you a couple of ways that Florence could work with Certifyd.</p>
 </div><aside class="j-pilot"><h2>A first test together</h2><p>Could we follow one renewal with a Rota + HR customer and count how many times their team has to chase it today?</p></aside></div></header>
 <section class="j-story" aria-label="Worker journey">
 <div class="j-storyhead"><h2>From first CV to each shift</h2><p>Select any card to see who does what.</p></div>
 <div class="chapters"><section class="chapter" aria-label="Before onboarding"><div class="chapter-head"><h3>Before onboarding</h3><p>Collect the evidence and decide what the worker can carry.</p></div><div class="moments"><button class="moment" type="button" data-stage="intake" aria-labelledby="fj-title-intake" aria-describedby="fj-cue-intake" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-cv"/></svg>
 <strong id="fj-title-intake">Start from a CV</strong><span class="j-cue" id="fj-cue-intake">Confirm details and request missing evidence.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button><button class="moment" type="button" data-stage="checks" aria-labelledby="fj-title-checks" aria-describedby="fj-cue-checks" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-references"/></svg>
 <strong id="fj-title-checks">Approve the checks</strong><span class="j-cue" id="fj-cue-checks">Review references, DBS and role requirements.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button></div></section><section class="chapter" aria-label="While working"><div class="chapter-head"><h3>While working</h3><p>The worker keeps their checked credentials in the app between shifts.</p></div><div class="moments"><button class="moment" type="button" data-stage="pass" aria-labelledby="fj-title-pass" aria-describedby="fj-cue-pass" aria-controls="fj-detail" aria-pressed="true">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-wallet"/></svg>
 <strong id="fj-title-pass">Carry the QR pass</strong><span class="j-cue" id="fj-cue-pass">Show current credentials and shared documents.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button><button class="moment" type="button" data-stage="renew" aria-labelledby="fj-title-renew" aria-describedby="fj-cue-renew" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-refresh"/></svg>
 <strong id="fj-title-renew">Renew what’s due</strong><span class="j-cue" id="fj-cue-renew">Update the pass after the employer reviews the replacement.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button></div></section><section class="chapter" aria-label="Arriving at site"><div class="chapter-head"><h3>Arriving at site</h3><p>Every shift includes a check-in. Either scan links the worker to the booking.</p></div><div class="moments"><button class="moment" type="button" data-stage="staff" aria-labelledby="fj-title-staff" aria-describedby="fj-cue-staff" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-staffscan"/></svg>
 <strong id="fj-title-staff">Staff scan the pass</strong><span class="j-cue" id="fj-cue-staff">Staff check the photo and credentials, then confirm arrival.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button><button class="moment" type="button" data-stage="site" aria-labelledby="fj-title-site" aria-describedby="fj-cue-site" aria-controls="fj-detail" aria-pressed="false">
 <svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use href="#fj-front"/></svg>
 <strong id="fj-title-site">Worker scans the Cube</strong><span class="j-cue" id="fj-cue-site">The app links the site scan to the worker and shift.</span>
-<span class="moment-action" aria-hidden="true"><span>View details</span><b>↓</b></span>
 </button></div></section></div>
 </section>
-<section class="j-inspect" aria-label="Selected step"><div class="j-panel" id="fj-detail" role="region" aria-labelledby="fj-detail-title" tabindex="-1">
+<section class="j-inspect" aria-label="Selected step"><div class="j-panel" id="fj-detail" role="region" aria-labelledby="fj-detail-title">
 <div class="j-figure"><svg class="j-plate" viewBox="0 0 240 165" aria-hidden="true"><use id="fj-detail-art" href="#fj-wallet"/></svg>
 <div class="j-face" role="group" aria-label="Cube view" hidden><button type="button" data-face="front">Worker display</button><button type="button" data-face="back">Site setup</button></div></div>
-<div class="j-copy"><div class="j-progress"></div><h3 id="fj-detail-title" aria-live="polite"></h3><p></p><dl></dl><button class="j-return" type="button">Back to steps <span aria-hidden="true">↑</span></button></div></div>
+<div class="j-copy"><div class="j-progress"></div><h3 id="fj-detail-title" aria-live="polite"></h3><p></p><dl></dl></div></div>
 <aside class="j-other"><h2>Where else could this fit?</h2><dl>
 <div><dt>Marketplace</dt><dd>Florence already prompts workers about expiries. The opportunity is to help with cases its team still has to chase and connect the current credential to arrival.</dd></div>
 <div><dt>Agency Manager</dt><dd>The supplying agency maintains the evidence. Agree which checked credentials can follow its worker to a client site and what the site team can see.</dd></div>
@@ -234,10 +224,7 @@
     const selected=get('[data-stage="'+state.stage+'"]');
     const view=views[state.stage==='site'&&state.face==='back'?'setup':state.stage];
     root.querySelectorAll('[data-stage]').forEach(card=>{
-      const active=card===selected;
-      card.setAttribute('aria-pressed',String(active));
-      card.querySelector('.moment-action span').textContent=active?'Selected':'View details';
-      card.querySelector('.moment-action b').textContent=active?'✓':'↓';
+      card.setAttribute('aria-pressed',String(card===selected));
     });
     root.querySelectorAll('[data-face]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.face===state.face)));
     get('.j-face').hidden=state.stage!=='site';
@@ -255,17 +242,11 @@
   root.addEventListener('click',event=>{
     const button=event.target.closest('button');
     if(!button)return;
-    if(button.classList.contains('j-return')){
-      get('[data-stage="'+state.stage+'"]').focus();
-      return;
-    }
     if(button.dataset.stage){state.stage=button.dataset.stage;state.face='front'}
     if(button.dataset.face)state.face=button.dataset.face;
     render();
     if(button.dataset.stage){
-      const panel=get('#fj-detail');
-      panel.focus({preventScroll:true});
-      panel.scrollIntoView({block:'nearest'});
+      get('#fj-detail').scrollIntoView({block:'nearest'});
     }
   });
   render();
