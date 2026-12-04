@@ -1,3 +1,4 @@
+import type { TextItem } from "pdfjs-dist/types/src/display/api";
 import { MAX_CV_TEXT } from "./fields";
 import { readWordCv } from "./word";
 
@@ -11,6 +12,21 @@ export function validateCvFile(file: File, kind: "template" | "cv") {
   if (!file.size) return "This file is empty. Choose another file.";
   if (file.size > MAX_FILE_BYTES) return "Choose a file under 10 MB.";
   return undefined;
+}
+
+function footerPosition(items: TextItem[], pageBox: number[], number: number) {
+  const [left, bottom, right, top] = pageBox;
+  const width = right - left;
+  const edge = bottom + (top - bottom) * .06;
+  // Strip a numbered footer only when the number sits near the bottom edge
+  // and is well separated from the other content on that line.
+  const marker = items.find((item) => item.str.trim() === String(number)
+    && item.transform[4] > left + width * .72 && item.transform[5] < edge);
+  if (!marker) return undefined;
+  const [x, y] = marker.transform.slice(4);
+  const footer = items.filter((item) => item !== marker && item.str.trim()
+    && Math.abs(item.transform[5] - y) < 2);
+  return footer.every((item) => x - item.transform[4] - item.width > width * .18) ? y : undefined;
 }
 
 async function readPdf(bytes: ArrayBuffer) {
@@ -35,10 +51,17 @@ async function readPdf(bytes: ArrayBuffer) {
     for (let number = 1; number <= pdf.numPages; number++) {
       const page = await pdf.getPage(number);
       const { items } = await page.getTextContent();
+      const textItems = items.filter((item): item is TextItem => "str" in item);
+      const footer = footerPosition(textItems, page.view, number);
       let previous: { x: number; y: number; width: number; height: number } | undefined;
       let text = "";
-      for (const item of items) {
-        if (!("str" in item)) continue;
+      for (const item of textItems) {
+        if (footer !== undefined && Math.abs(item.transform[5] - footer) < 2) continue;
+        if (!item.str && item.hasEOL) {
+          if (text && !text.endsWith("\n")) text += "\n";
+          previous = undefined;
+          continue;
+        }
         const position = {
           x: item.transform[4], y: item.transform[5],
           width: item.width, height: item.height,

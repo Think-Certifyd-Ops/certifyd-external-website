@@ -14,11 +14,12 @@ const fieldNames = {
   training: ["training", "courses", "training courses", "mandatory training", "training and certificates", "training and certifications", "certifications", "certificates", "professional development"],
   references: ["references", "referees", "professional references"],
   languages: ["languages", "language skills"],
+  availability: ["availability", "work availability"],
 } as const;
 
 export type FieldKey = keyof typeof fieldNames;
 const sectionKeys = new Set<FieldKey>([
-  "profile", "experience", "education", "qualifications", "skills", "training", "references", "languages",
+  "profile", "experience", "education", "qualifications", "skills", "training", "references", "languages", "availability",
 ]);
 
 const aliases = new Map<string, FieldKey>();
@@ -47,63 +48,143 @@ export function isSection(field: FieldKey | undefined) {
   return field !== undefined && sectionKeys.has(field);
 }
 
+const contactHeadings = new Set([
+  "contact", "contact details", "contact information", "personal details", "personal information",
+]);
+
+const mixedHeadings = new Set([
+  "skills and training", "training and skills", "training and qualifications", "qualifications and training",
+  "skills and qualifications", "qualifications and skills",
+]);
+
+const otherHeadings = new Set([
+  "additional information", "achievements", "awards", "hobbies", "interests",
+  "hobbies and interests", "projects", "volunteering", "volunteer experience",
+  "publications", "professional registration", "checks", "compliance",
+]);
+
+const checksLabel = /^(?:right to work|dbs|background checks?|compliance checks?)\b/;
+const contactSeparator = /\s*(?:\||\u00b7|\u2022)\s*/;
+const emailPattern = /[\w.!#$%&'*+/=?^_{}|~-]+@[\w.-]+\.[A-Za-z]{2,}/;
+
+function sourceKey(label: string): FieldKey | undefined {
+  const normalized = normalizeLabel(label.replace(/\s*\([^)]*\)\s*$/, ""))
+    .replace(/^(?:fictional|sample|example|test)\s+/, "")
+    .replace(/\s+(?:completed|undertaken)$/, "");
+  if (/^(?:references|referees) (?:for|on)\b/.test(normalized)) return "references";
+  return aliases.get(normalized);
+}
+
+function labelledLine(value: string) {
+  return /^([^:]{2,70}):\s*(.*)$/.exec(value);
+}
+
 function probableName(value: string) {
-  if (/^(?:curriculum vitae|resume|résumé|candidate|applicant|professional|personal|support|care|registered|senior|junior|experienced)\b/i.test(value)) {
+  if (/^(?:curriculum vitae|cv|resume|résumé|candidate|applicant|professional|personal|support|care|registered|senior|junior|experienced|adult|fictional|sample|test|demonstration|example)\b/i.test(value)) {
     return false;
   }
   const name = value.replace(/^(Ms|Miss|Mrs|Mr|Dr)\.?\s+/i, "");
-  return /^[\p{Lu}][\p{L}.'’\-]*(?:[ \u00a0][\p{L}][\p{L}.'’\-]*){1,4}$/u.test(name);
+  return /^[\p{Lu}][\p{L}.'’-]*(?:\s+(?:[\p{Lu}][\p{L}.'’-]*|(?:da|de|del|der|di|la|van|von))){1,5}$/u.test(name);
 }
 
-const otherHeadings = new Set([
-  "additional information", "achievements", "awards", "contact", "contact details", "contact information",
-  "hobbies", "interests", "hobbies and interests", "personal details", "personal information", "projects",
-  "volunteering", "volunteer experience", "publications", "availability", "professional registration",
-]);
+function phoneValue(value: string) {
+  const digits = value.replace(/\D/g, "").length;
+  if (/^\+?[\d(][\d() .-]{7,24}\d$/.test(value) && digits >= 9 && digits <= 15) {
+    return value;
+  }
+}
+
+function extractContact(
+  rows: string[],
+  fields: Partial<Record<FieldKey, string>>,
+) {
+  const firstContact = rows.findIndex((row) => emailPattern.test(row) || row.split(contactSeparator).some(phoneValue));
+  // Limit name inference to the first few lines above the applicant's contact details.
+  const nameLines = rows.slice(0, firstContact < 0 ? 5 : Math.min(firstContact + 1, 8));
+  let email: string | undefined;
+  let phone: string | undefined;
+
+  for (const row of rows) {
+    for (const part of row.split(contactSeparator)) {
+      const labelled = labelledLine(part);
+      const key = labelled && sourceKey(labelled[1]);
+      const value = (labelled?.[2] ?? part).trim();
+
+      if (key === "email") {
+        const address = value.match(emailPattern)?.[0];
+        if (address) fields.email ??= address;
+      } else if (key === "phone") {
+        const number = phoneValue(value);
+        if (number) fields.phone ??= number;
+      } else if (key && !isSection(key) && value) {
+        fields[key] ??= value;
+      } else if (!key) {
+        email ??= part.match(emailPattern)?.[0];
+        phone ??= phoneValue(part.trim());
+      }
+    }
+  }
+
+  const inferredName = nameLines.map((line) => line.split(contactSeparator)[0].trim()).find(probableName);
+  if (inferredName) fields.name ??= inferredName;
+  if (email) fields.email ??= email;
+  if (phone) fields.phone ??= phone;
+}
 
 export function extractFields(text: string): Partial<Record<FieldKey, string>> {
   const rows = text.split(/\r?\n/).map((line) => line.trim());
   const fields: Partial<Record<FieldKey, string>> = {};
-  const headingBlocks: Partial<Record<FieldKey, string[]>> = {};
-  const top: string[] = [];
+  const headingBlocks = new Map<FieldKey, string[]>();
+  const header: string[] = [];
   let section: FieldKey | undefined;
-  let seenSection = false;
+  let inHeader = true;
+  let inAvailabilityAndChecks = false;
+
+  function begin(key: FieldKey, value = "") {
+    section = key;
+    inHeader = false;
+    const block = headingBlocks.get(key) ?? [];
+    if (block.length && block[block.length - 1]) block.push("");
+    if (value) block.push(value);
+    headingBlocks.set(key, block);
+  }
 
   for (const row of rows) {
-    const labelled = /^([^:]{2,60}):\s*(.*)$/.exec(row);
-    const key = fieldKey(labelled?.[1] ?? row);
+    const labelled = labelledLine(row);
+    const label = normalizeLabel(labelled?.[1] ?? row);
+    const key = sourceKey(labelled?.[1] ?? row);
+
     if (key && isSection(key)) {
-      section = key;
-      seenSection = true;
-      const block = headingBlocks[section] ??= [];
-      if (block.length) block.push("");
-      if (labelled?.[2]) block.push(labelled[2]);
-    } else if (key && labelled?.[2]) {
-      fields[key] ??= labelled[2];
-    } else if (otherHeadings.has(normalizeLabel(row))) {
+      inAvailabilityAndChecks = false;
+      begin(key, labelled?.[2]);
+    } else if (label === "availability and checks" || label === "availability and compliance") {
+      inHeader = false;
+      inAvailabilityAndChecks = true;
+      section = undefined;
+      if (labelled?.[2] && /^(?:available\b|notice period\b)/i.test(labelled[2])) {
+        begin("availability", labelled[2]);
+      }
+    } else if ((section === "availability" || inAvailabilityAndChecks) && checksLabel.test(label)) {
+      section = undefined;
+      inAvailabilityAndChecks = false;
+    } else if (inAvailabilityAndChecks && !section && /^(?:available\b|notice period\b)/i.test(row)) {
+      begin("availability", row);
+    } else if (mixedHeadings.has(label) || otherHeadings.has(label) || contactHeadings.has(label)) {
+      if (!contactHeadings.has(label)) inHeader = false;
+      inAvailabilityAndChecks = false;
       section = undefined;
     } else if (section) {
-      headingBlocks[section]?.push(row);
-    } else if (!seenSection && row && top.length < 10) {
-      top.push(row);
+      headingBlocks.get(section)?.push(row);
+    } else if (inHeader && row && header.length < 16) {
+      header.push(row);
     }
   }
 
-  for (const key of Object.keys(headingBlocks) as FieldKey[]) {
-    const block = headingBlocks[key]?.join("\n").trim();
-    if (block) fields[key] = block;
+  for (const [key, lines] of headingBlocks) {
+    const value = lines.join("\n").trim();
+    if (value) fields[key] = value;
   }
-
-  const nameLine = top.find((line) => !/^(curriculum vitae|cv|resume|résumé)$/i.test(line));
-  if (!fields.name && nameLine && probableName(nameLine)) fields.name = nameLine;
-  for (const line of top) {
-    fields.email ??= line.match(/[\w.!#$%&'*+/=?^_{}|~-]+@[\w.-]+\.[A-Za-z]{2,}/)?.[0];
-    const phone = line.split(/[|·•]/).map((part) => part.trim()).find((part) => {
-      const digits = part.replace(/\D/g, "").length;
-      return /^\+?[\d(][\d() .-]{7,24}\d$/.test(part) && digits >= 9 && digits <= 15;
-    });
-    fields.phone ??= phone;
-  }
+  extractContact(header, fields);
 
   for (const key of Object.keys(fields) as FieldKey[]) {
     const value = fields[key];

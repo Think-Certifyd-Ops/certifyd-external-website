@@ -221,7 +221,8 @@ function getEdits(doc: Document): Edit[] {
       && !controlParagraphs.has(next) && !elements(next, "drawing").length) {
       add(label, next, 0, plainText(next).length);
     } else if (isSection(field) && (!next || next.localName === "sectPr"
-      || (next.localName === "p" && isSection(fieldKey(plainText(next).trim()))))) {
+      || (next.localName === "p" && !assigned.has(next) && !controlParagraphs.has(next)
+        && isSection(fieldKey(plainText(next).trim()))))) {
       add(label, paragraph, 0, 0, { afterHeading: true });
     }
   }

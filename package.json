@@ -8,6 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "build:review": "next build --webpack && node --import tsx scripts/generate-rss.ts",
+    "test:cv-formatter": "node --import tsx scripts/verify-cv-formatter.mjs",
     "test:workload": "node --import tsx scripts/verify-workload.mjs",
     "test:measurement": "node --import tsx scripts/verify-measurement.mjs",
     "review:local": "python3 scripts/build-local-review.py",
