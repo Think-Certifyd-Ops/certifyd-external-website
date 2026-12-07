@@ -16,7 +16,7 @@ export function sampleFiles() {
     ),
     "word/document.xml": strToU8(
       '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'
-      + '<w:p><w:r><w:rPr><w:b/><w:sz w:val="34"/></w:rPr><w:t>Care assistant CV</w:t></w:r></w:p>'
+      + '<w:p><w:r><w:rPr><w:b/><w:sz w:val="34"/></w:rPr><w:t>Project coordinator CV</w:t></w:r></w:p>'
       + '<w:p><w:r><w:t>Candidate name: {{Full name}}</w:t></w:r></w:p>'
       + '<w:p><w:r><w:t>Email address: __________</w:t></w:r></w:p>'
       + '<w:p><w:r><w:t>Telephone:</w:t></w:r></w:p>'
@@ -32,18 +32,18 @@ export function sampleFiles() {
     "sam.morgan@example.com | 07700 900143",
     "",
     "Profile",
-    "Care assistant with experience supporting residents with everyday routines and promoting independence.",
+    "Project coordinator with experience organising schedules, tracking actions and keeping teams informed.",
     "",
     "Work history",
-    "Care Assistant | Example Care Home | June 2022 to present",
-    "Supported personal care and documented daily observations for the shift team.",
+    "Project Coordinator | Example Studio | June 2022 to present",
+    "Coordinated project schedules and prepared weekly progress updates for the team.",
     "",
     "Training",
-    "Moving and handling, 2025",
-    "Safeguarding adults, 2025",
+    "Project planning, 2025",
+    "Spreadsheet reporting, 2025",
   ].join("\n");
   return {
-    template: new File([Uint8Array.from(template)], "sample-care-cv-template.docx", { type: DOCX_MIME }),
+    template: new File([Uint8Array.from(template)], "sample-cv-template.docx", { type: DOCX_MIME }),
     cv: new File([original], "sample-cv.txt", { type: "text/plain" }),
   };
 }

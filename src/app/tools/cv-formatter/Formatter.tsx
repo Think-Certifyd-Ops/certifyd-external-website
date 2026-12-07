@@ -6,7 +6,7 @@ import type { openTemplate, TemplateSlot } from "@/lib/cv-formatter/word";
 import styles from "./formatter.module.css";
 
 const inputs = [
-  { kind: "template", label: "Employer’s CV template", accept: ".docx", help: "Word (.docx)" },
+  { kind: "template", label: "Target CV template", accept: ".docx", help: "Word (.docx)" },
   { kind: "cv", label: "Your current CV", accept: ".docx,.pdf,.txt", help: "Word, text-based PDF or plain text" },
 ] as const;
 
@@ -86,7 +86,7 @@ export function Formatter() {
         import("@/lib/cv-formatter/word"),
       ]);
       const templateFile = selected.template;
-      if (!templateFile) throw new Error("Choose the employer’s Word template.");
+      if (!templateFile) throw new Error("Choose the Word template you want to use.");
       const templateIssue = validateCvFile(templateFile, "template");
       if (templateIssue) throw new Error(templateIssue);
 

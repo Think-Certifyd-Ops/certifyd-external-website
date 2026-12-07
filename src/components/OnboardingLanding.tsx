@@ -1,3 +1,4 @@
+import { toolPaths } from "@/lib/recruitment-tools/pages";
 import Link from "next/link";
 import { BreadcrumbSchema } from "@/components/seo/JsonLd";
 import { ContactButton, DemoButton } from "@/components/site/Buttons";
@@ -119,7 +120,14 @@ export function OnboardingLanding({ topic }: { topic: OnboardingPageKey }) {
             <p className="lead">{page.intro}</p>
             {topic === "email-cv-intake" && (
               <div className={styles.resource}>
-                <Link href="/tools/cv-formatter/">Put your own CV into an employer’s template</Link>
+                <Link href={toolPaths.cv}>Put a CV into a new Word template</Link>
+                <Link href={toolPaths.employment}>Check dates in a CV</Link>
+              </div>
+            )}
+            {topic === "reference-chasing" && (
+              <div className={styles.resource}>
+                <Link href={toolPaths.request}>Generate a reference request</Link>
+                <Link href={toolPaths.coverage}>Calculate the dates covered by references</Link>
               </div>
             )}
             {resource && (

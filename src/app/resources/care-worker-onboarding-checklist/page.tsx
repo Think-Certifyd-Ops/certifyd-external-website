@@ -1,7 +1,6 @@
-import Link from "next/link";
-import { BreadcrumbSchema } from "@/components/seo/JsonLd";
-import { DemoButton } from "@/components/site/Buttons";
-import { careChecklist, onboardingPages } from "@/lib/onboarding-pages";
+import { StaffFileTool } from "@/components/recruitment-tools/CareTools";
+import { ToolLanding } from "@/components/recruitment-tools/ToolLanding";
+import { toolPages, toolPaths } from "@/lib/recruitment-tools/pages";
 import { pageMetadata } from "@/lib/story/metadata";
 import styles from "./checklist.module.css";
 
@@ -39,90 +38,37 @@ const sections = [
   },
 ] as const;
 
-const crumbs = [
-  { name: "Home", href: "/" },
-  { name: "Onboarding workflows", href: "/solutions/" },
-  { name: careChecklist.label, href: careChecklist.path },
-];
+const page = toolPages.staff;
+export const metadata = pageMetadata(page.title, page.description, toolPaths.staff);
 
-export const metadata = pageMetadata(careChecklist.title, careChecklist.description, careChecklist.path);
-
-export default function ChecklistPage() {
+function ChecklistGuide() {
   return (
-    <article className="cd page">
-      <BreadcrumbSchema items={crumbs} />
-      <header className={`section on-paper ${styles.hero}`}>
-        <div className="wrap stack gap-24">
-          <nav aria-label="Breadcrumb" className={styles.breadcrumb}>
-            <Link href="/solutions/#workflow-topics">Onboarding workflows</Link>
-            <span aria-hidden="true">/</span>
-            <span aria-current="page">Care checklist</span>
-          </nav>
-          <div className="stack gap-20">
-            <p className="eyebrow">Hiring guide for care providers in England</p>
-            <h1 className="h1">Care worker onboarding checklist</h1>
-            <p className="lead">Give your recruitment team and registered manager a clear handover from application to first shift. Use this checklist alongside your recruitment policy and the requirements for the role.</p>
-            <a className="btn btn-primary self-start" href="#application">Start the checklist</a>
-          </div>
-        </div>
-      </header>
-
-      <div className={`wrap ${styles.content}`}>
-        <aside className={styles.sidebar}>
-          <nav aria-label="Checklist sections" className="stack gap-12">
-            <h2 className="h4">On this page</h2>
-            {sections.map((section) => <a href={`#${section.id}`} key={section.id}>{section.title}</a>)}
-            <a href="#sources">Official guidance</a>
-          </nav>
-        </aside>
-
-        <div className="stack gap-32">
-          <p className={styles.hint}>Tick each item as you go. Record the evidence and decisions in your staff file.</p>
+    <div className={styles.guide}>
+      <div className="wrap stack gap-24">
+        <h2 className="h2">From application to first shift</h2>
+        <nav aria-label="Checklist stages" className="btn-row">
+          {sections.map((section) => <a key={section.id} href={"#" + section.id} className="btn btn-secondary">{section.title}</a>)}
+        </nav>
+        <div className="grid-3">
           {sections.map((section) => (
-            <section className={`stack gap-12 ${styles.stage}`} id={section.id} key={section.id}>
-              <h2 className="h3">{section.title}</h2>
+            <section className={styles.stage} id={section.id} key={section.id}>
+              <h3 className="h3">{section.title}</h3>
               <p className="small">Suggested owner · {section.owner}</p>
               <ul className={styles.items}>
-                {section.items.map(([task, detail], index) => {
-                  const id = `${section.id}-item-${index}`;
-                  return (
-                    <li key={task}>
-                      <input id={id} type="checkbox" aria-describedby={`${id}-detail`} />
-                      <div>
-                        <label htmlFor={id}>{task}</label>
-                        <p id={`${id}-detail`}>{detail}</p>
-                      </div>
-                    </li>
-                  );
-                })}
+                {section.items.map(([task, detail]) => (
+                  <li key={task} className="stack gap-6">
+                    <strong>{task}</strong><p className="small">{detail}</p>
+                  </li>
+                ))}
               </ul>
             </section>
           ))}
-
-          <section id="sources" className={`stack gap-12 ${styles.stage}`}>
-            <h2 className="h3">Official guidance</h2>
-            <p className="body">Check the requirements for each role and follow your service’s recruitment policy for evidence, decisions and record retention.</p>
-            <ul className={styles.sources}>
-              <li><a href="https://www.cqc.org.uk/guidance-regulation/providers/regulations-service-providers-and-managers/health-social-care-act/regulation-19">CQC Regulation 19 on fit and proper persons employed</a></li>
-              <li><a href="https://www.gov.uk/check-job-applicant-right-to-work">GOV.UK right to work checks for employers</a></li>
-              <li><a href="https://www.gov.uk/find-out-dbs-check">GOV.UK DBS eligibility guidance</a></li>
-            </ul>
-          </section>
         </div>
       </div>
-
-      <section className="section-tight on-ink" aria-labelledby="checklist-cta">
-        <div className={`wrap ${styles.close}`}>
-          <div className="stack gap-12">
-            <h2 id="checklist-cta" className="h2">Turn your checklist into a workflow</h2>
-            <p className="lead">Bring the forms and checks you use today. We’ll show you how Certifyd can send requests, follow up and bring the evidence back for your review.</p>
-          </div>
-          <div className="btn-row">
-            <DemoButton label="Book an onboarding walkthrough" />
-            <Link className="btn btn-secondary" href={onboardingPages["care-providers"].path}>Certifyd for care providers</Link>
-          </div>
-        </div>
-      </section>
-    </article>
+    </div>
   );
+}
+
+export default function ChecklistPage() {
+  return <ToolLanding name="staff" guide={<ChecklistGuide />}><StaffFileTool /></ToolLanding>;
 }

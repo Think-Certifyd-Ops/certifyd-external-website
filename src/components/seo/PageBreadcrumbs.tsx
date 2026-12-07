@@ -19,7 +19,7 @@ const pages:Record<string,[string,string?]>={
  "/security":["Record access and sharing"],
  "/about":["About Certifyd"],
  "/blog":["Workforce compliance guides"],
- "/tools":["Workforce compliance tools"],
+ "/tools":["Free tools"],
  "/tools/cost-calculator":["Review cost calculator","/tools/"],
  "/tools/roi-calculator":["Process cost comparison","/tools/"],
  "/tools/audit-readiness":["Worker-record review checklist","/tools/"],

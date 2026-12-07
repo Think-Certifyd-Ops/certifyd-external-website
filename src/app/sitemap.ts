@@ -1,3 +1,4 @@
+import { toolOrder, toolPaths } from "@/lib/recruitment-tools/pages";
 import { careChecklist, workflowTopics } from "@/lib/onboarding-pages";
 import type { MetadataRoute } from "next";
 import { getAllPosts } from "@/lib/blog";
@@ -23,14 +24,20 @@ export default function sitemap(): MetadataRoute.Sitemap {
   ];
   const staticPages: MetadataRoute.Sitemap = [
     {
-      url: BASE_URL + "/tools/cv-formatter/",
-      lastModified: new Date("2026-12-03"),
+      url: BASE_URL + toolPaths.cv,
+      lastModified: new Date("2026-12-07"),
       changeFrequency: "monthly",
       priority: 0.8,
     },
+    ...toolOrder.filter((key) => key !== "staff").map((key) => ({
+      url: BASE_URL + toolPaths[key],
+      lastModified: new Date("2026-12-07"),
+      changeFrequency: "monthly" as const,
+      priority: 0.8,
+    })),
     ...[...workflowTopics, careChecklist].map(({ path }) => ({
       url: `${BASE_URL}${path}`,
-      lastModified: new Date("2026-11-26"),
+      lastModified: new Date(path === toolPaths.staff ? "2026-12-07" : "2026-11-26"),
       changeFrequency: "monthly" as const,
       priority: 0.8,
     })),
