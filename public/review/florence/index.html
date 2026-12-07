@@ -11,11 +11,10 @@
 #flo-worker-map h3{font-size:clamp(18px,1.9vw,24px)}
 #flo-worker-map :is(.j-head,.j-story,.j-other,.j-tests,.j-next){padding-inline:clamp(18px,4.5vw,58px)}
 #flo-worker-map .j-head{border-top:5px solid var(--blue)}
-#flo-worker-map .j-mast,#flo-worker-map .brands{display:flex;align-items:center}
-#flo-worker-map .j-mast{justify-content:space-between;gap:12px;flex-wrap:wrap;padding-block:20px;border-bottom:1px solid #d8d3cc}
-#flo-worker-map .brands{gap:9px}
-#flo-worker-map .certifyd-mark{width:118px;height:auto}
-#flo-worker-map .brand-rule{height:30px;width:1px;background:#b0b6c0;margin:0 7px}
+#flo-worker-map .j-mast{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding-block:20px;border-bottom:1px solid #d8d3cc}
+#flo-worker-map .recipient{display:grid;justify-items:start;gap:6px}
+#flo-worker-map .brands{display:flex;align-items:center;gap:9px}
+#flo-worker-map .certifyd-mark{display:block;width:clamp(82px,10vw,118px);height:auto;margin-top:6px}
 #flo-worker-map .florence-mark{width:32px;height:32px}
 #flo-worker-map .brand-name{font-size:22px;font-weight:600;letter-spacing:-.035em;color:#30214c}
 #flo-worker-map .prepared{font:500 12px/1.4 "Journey Mono",monospace;color:var(--muted)}
@@ -70,7 +69,7 @@
 #flo-worker-map .j-next{display:flex;gap:28px;align-items:center;justify-content:space-between;background:var(--navy);color:#fff;padding-block:30px}
 #flo-worker-map .j-next h2{color:white}
 #flo-worker-map .j-next p{margin-top:8px;max-width:65ch;color:#e2eaf7}
-#flo-worker-map .j-next a{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:none;font:600 16px/1.3 "Journey Sans",sans-serif;background:white;color:#103a8c;border-radius:6px;padding:14px 18px;text-decoration:none}
+#flo-worker-map .j-next a{display:inline-flex;align-items:center;justify-content:center;gap:12px;flex:0 1 auto;max-width:100%;font:600 16px/1.3 "Journey Sans",sans-serif;background:white;color:#103a8c;border-radius:6px;padding:14px 18px;text-decoration:none}
 #flo-worker-map .j-next a:hover{text-decoration:underline}
 #flo-worker-map :is(a,button):focus-visible{outline:3px solid #4685ff;outline-offset:3px}
 #flo-worker-map .j-hidden{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
@@ -158,13 +157,15 @@
 
 <header class="j-head">
   <div class="j-mast">
-    <div class="brands"><img class="certifyd-mark" src="/images/connected/logo.svg" alt="Certifyd"><span class="brand-rule" aria-hidden="true"></span><img class="florence-mark" src="/review/florence/florence-logo.png" alt=""><span class="brand-name">Florence</span></div>
-    <span class="prepared">Prepared for Dan Ashenden</span>
+    <div class="recipient"><div class="brands"><img class="florence-mark" src="/review/florence/florence-logo.png" alt=""><span class="brand-name">Florence</span></div>
+      <span class="prepared">Prepared for Dan Ashenden</span>
+    </div>
+    <img class="certifyd-mark" src="/images/connected/logo.svg" alt="Certifyd">
   </div>
   <div class="opening">
     <h1>Take your credentials <em>with you.</em></h1>
     <div class="j-letter">
-      <p>Dan, we’ve put some thought into how Certifyd and Florence could work together. You showed us how Rota + HR flags a document for renewal. The care team can see what’s due, but someone still has to chase the worker.</p>
+      <p>Dan, we’ve put some thought into how Florence and Certifyd could work together. You showed us how Rota + HR flags a document for renewal. The care team can see what’s due, but someone still has to chase the worker.</p>
       <p>Below, we’ve highlighted a small number of ways that Certifyd could support Florence. They run from collecting that evidence to helping a worker carry their approved credentials to the next shift. We’ve picked out two ideas we’d like to test together.</p>
     </div>
   </div>
@@ -194,7 +195,7 @@
   <article><h3>Check in at one site</h3><p>Try the worker’s QR pass on a booked shift. Staff could scan the pass, or the worker could scan the site’s Cube. Can the person on reception confirm who has arrived, see the credentials shared for that shift and match the arrival to the booking?</p></article></div>
 </section>
 <footer class="j-next"><div><h2>Let’s talk in person</h2><p>Dan, we think there’s a real opportunity to work together. We’d love to hear which idea would be most useful for Florence and sit down with you to work out what a first pilot could look like.</p></div>
-  <a href="mailto:andrew.speer@certifyd.io?subject=Florence%20and%20Certifyd%20%E2%80%93%20meeting%20in%20person">Arrange a meeting with Andrew <span aria-hidden="true">↗</span></a>
+  <a href="mailto:andrew.speer@certifyd.io,michael.neligan@certifyd.io?subject=Florence%20and%20Certifyd%20%E2%80%93%20meeting%20in%20person">Arrange another meeting with Andrew and Michael <span aria-hidden="true">↗</span></a>
 </footer>
 <script>
 (function(){
